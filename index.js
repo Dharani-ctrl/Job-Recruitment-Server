@@ -17,7 +17,12 @@ connectDB();
 seedAdmin(); // Ensure default admin exists
 
 // Middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://recrutiment-portal-client.vercel.app",
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // Routes
